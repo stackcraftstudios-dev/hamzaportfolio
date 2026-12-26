@@ -49,12 +49,12 @@ function SkillBar({ skill, index }: { skill: Skill; index: number }) {
     <div className="flex flex-col gap-2.5">
       <div className="flex items-end justify-between gap-4">
         <span className="text-sm font-medium text-cream">{skill.name}</span>
-        <span ref={valueRef} className="font-mono text-xs text-muted">
+        <span ref={valueRef} className="serif-display text-sm italic text-accent">
           0%
         </span>
       </div>
-      <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/[0.07]">
-        <div ref={barRef} className="skill-bar-fill h-full w-0 rounded-full" />
+      <div className="h-px w-full bg-line">
+        <div ref={barRef} className="skill-bar-fill h-px w-0" />
       </div>
     </div>
   )
@@ -85,29 +85,23 @@ function SpeedRing({ level, value, sub }: { level: number; value: string; sub: s
   return (
     <div className="relative h-36 w-36">
       <svg viewBox="0 0 120 120" className="h-full w-full -rotate-90">
-        <defs>
-          <linearGradient id="skills-ring-gradient" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#d4f34a" />
-            <stop offset="100%" stopColor="#6ee7ff" />
-          </linearGradient>
-        </defs>
-        <circle cx="60" cy="60" r="54" fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="7" />
+        <circle cx="60" cy="60" r="54" fill="none" stroke="rgba(236,228,208,0.1)" strokeWidth="5" />
         <circle
           ref={circleRef}
           cx="60"
           cy="60"
           r="54"
           fill="none"
-          stroke="url(#skills-ring-gradient)"
-          strokeWidth="7"
+          stroke="#c9a25e"
+          strokeWidth="5"
           strokeLinecap="round"
           strokeDasharray={length}
           strokeDashoffset={length}
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="font-display text-4xl font-bold text-cream">{value}</span>
-        <span className="text-[10px] uppercase tracking-[0.26em] text-muted">{sub}</span>
+        <span className="serif-display text-4xl font-semibold text-cream">{value}</span>
+        <span className="mt-1 text-[10px] font-semibold uppercase tracking-[0.24em] text-muted">{sub}</span>
       </div>
     </div>
   )
@@ -120,8 +114,7 @@ export default function Skills({ content }: { content: PortfolioContent }) {
   const filtered = active === 'All' ? skills : skills.filter((s) => s.category === active)
 
   return (
-    <section id="skills" className="relative py-28 sm:py-36">
-      <div className="glow-orb left-[-12%] top-[20%] h-[28rem] w-[28rem] bg-accent/10" />
+    <section id="skills" className="relative border-t border-line py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-6">
         <SectionHeading
           index="03"
@@ -130,18 +123,18 @@ export default function Skills({ content }: { content: PortfolioContent }) {
           description="A blend of communication, tooling and office-domain expertise — rated honestly against real daily use."
         />
 
-        <div className="mt-14 grid grid-cols-1 gap-10 lg:grid-cols-12">
+        <div className="mt-14 grid grid-cols-1 gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <Reveal>
-              <div className="flex flex-wrap gap-2.5">
+              <div className="flex flex-wrap gap-2">
                 {categories.map((category) => (
                   <button
                     key={category}
                     onClick={() => setActive(category)}
-                    className={`rounded-full border px-4.5 py-2 text-xs font-medium transition-all duration-300 ${
+                    className={`chip cursor-pointer transition-all duration-300 ${
                       active === category
                         ? 'border-accent bg-accent text-ink'
-                        : 'border-white/10 bg-white/5 text-muted hover:border-accent/50 hover:text-cream'
+                        : 'hover:border-accent/50 hover:text-cream'
                     }`}
                   >
                     {category}
@@ -159,12 +152,12 @@ export default function Skills({ content }: { content: PortfolioContent }) {
 
           <div className="lg:col-span-5">
             <Reveal delay={0.15}>
-              <div className="glass rounded-3xl p-8 lg:sticky lg:top-28">
-                <div className="flex items-center gap-3">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent/10 text-accent">
+              <div className="surface p-8 lg:sticky lg:top-28">
+                <div className="flex items-center gap-3 border-b border-line pb-6">
+                  <span className="flex h-10 w-10 items-center justify-center border border-line text-accent">
                     <Keyboard className="h-5 w-5" />
                   </span>
-                  <h3 className="font-display text-lg font-semibold text-cream">Typing Speed</h3>
+                  <h3 className="serif-display text-lg font-semibold text-cream">Typing Speed</h3>
                 </div>
 
                 <div className="mt-9 flex justify-center">
@@ -174,8 +167,8 @@ export default function Skills({ content }: { content: PortfolioContent }) {
                   Fluent English typing at 35 words per minute — built for reports, registries and correspondence.
                 </p>
 
-                <div className="mt-9 border-t border-white/5 pt-7">
-                  <p className="text-[10px] uppercase tracking-[0.28em] text-muted">Tools and platforms</p>
+                <div className="mt-8 border-t border-line pt-7">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-muted">Tools and platforms</p>
                   <div className="mt-4 flex flex-wrap gap-2">
                     {TOOL_CHIPS.map((tool) => (
                       <span key={tool} className="chip transition-colors duration-300 hover:border-accent/40 hover:text-cream">

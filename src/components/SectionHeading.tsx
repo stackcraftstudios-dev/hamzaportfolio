@@ -30,7 +30,7 @@ export default function SectionHeading({ index, eyebrow, title, description, ali
       )
       gsap.fromTo(
         el.querySelectorAll('.sh-fade'),
-        { opacity: 0, y: 20 },
+        { opacity: 0, y: 18 },
         {
           opacity: 1,
           y: 0,
@@ -47,16 +47,16 @@ export default function SectionHeading({ index, eyebrow, title, description, ali
   const alignClass = align === 'center' ? 'items-center text-center' : 'items-start text-left'
 
   return (
-    <div ref={ref} className={`flex flex-col gap-5 ${alignClass}`}>
-      <div className="sh-fade flex items-center gap-3">
-        <span className="font-mono text-xs text-accent">{index}</span>
-        <span className="h-px w-10 bg-accent/50" />
+    <div ref={ref} className={`flex flex-col gap-6 ${alignClass}`}>
+      <div className="sh-fade flex w-full items-center gap-4">
+        <span className="serif-display text-xl italic text-accent">{index}</span>
+        <span className="hairline flex-1" />
         <span className="eyebrow">{eyebrow}</span>
       </div>
-      <h2 className="font-display text-4xl font-semibold leading-[1.05] tracking-tight text-cream sm:text-5xl lg:text-6xl">
+      <h2 className="serif-display max-w-3xl text-4xl font-semibold leading-[1.02] text-cream sm:text-5xl lg:text-[3.6rem]">
         {typeof title === 'string'
           ? title.split(' ').map((word, i) => (
-              <span key={i} className="inline-block overflow-hidden pb-1 align-bottom">
+              <span key={i} className="inline-block overflow-hidden pb-2 align-bottom">
                 <span className="sh-word inline-block">
                   {word}
                   {i < title.split(' ').length - 1 ? ' ' : ''}
@@ -65,7 +65,9 @@ export default function SectionHeading({ index, eyebrow, title, description, ali
             ))
           : title}
       </h2>
-      {description && <div className="sh-fade max-w-2xl text-base leading-relaxed text-muted">{description}</div>}
+      {description && (
+        <div className="sh-fade max-w-2xl text-base leading-relaxed text-muted">{description}</div>
+      )}
     </div>
   )
 }

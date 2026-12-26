@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { ArrowDown, ArrowUpRight, MapPin, Zap, Clock } from 'lucide-react'
 import gsap from '../lib/gsap'
-import TiltCard from './TiltCard'
 import HeroScene from './HeroScene'
 import { useTypewriter } from '../hooks/useTypewriter'
 import { scrollToTarget } from '../lib/scroll'
@@ -20,7 +19,7 @@ function Counter({ value }: { value: string }) {
     const ctx = gsap.context(() => {
       gsap.to(state, {
         n: target,
-        duration: 2,
+        duration: 1.8,
         ease: 'power2.out',
         scrollTrigger: { trigger: el, start: 'top 95%', once: true },
         onUpdate: () => {
@@ -36,30 +35,28 @@ function Counter({ value }: { value: string }) {
 
 interface HeroProps {
   content: PortfolioContent
-  loaded: boolean
 }
 
-export default function Hero({ content, loaded }: HeroProps) {
+export default function Hero({ content }: HeroProps) {
   const heroRef = useRef<HTMLElement>(null)
   const canvasWrapRef = useRef<HTMLDivElement>(null)
   const role = useTypewriter(content.hero.roles)
 
   useEffect(() => {
-    if (!loaded) return
     const ctx = gsap.context(() => {
       const timeline = gsap.timeline({ defaults: { ease: 'power4.out' } })
       timeline
-        .fromTo('.hero-word', { yPercent: 115 }, { yPercent: 0, duration: 1.1, stagger: 0.08 }, 0)
-        .fromTo('.hero-fade', { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.9, stagger: 0.1 }, 0.3)
+        .fromTo('.hero-word', { yPercent: 115 }, { yPercent: 0, duration: 1.1, stagger: 0.09 }, 0)
+        .fromTo('.hero-fade', { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.9, stagger: 0.09 }, 0.32)
         .fromTo(
           '.hero-photo',
-          { opacity: 0, y: 70, rotate: 5, scale: 0.94 },
-          { opacity: 1, y: 0, rotate: 0, scale: 1, duration: 1.35 },
-          0.4,
+          { opacity: 0, y: 60 },
+          { opacity: 1, y: 0, duration: 1.3 },
+          0.42,
         )
     }, heroRef)
     return () => ctx.revert()
-  }, [loaded])
+  }, [])
 
   // Parallax fade of the 3D canvas while the hero scrolls away.
   useEffect(() => {
@@ -70,8 +67,8 @@ export default function Hero({ content, loaded }: HeroProps) {
       cancelAnimationFrame(raf)
       raf = requestAnimationFrame(() => {
         const y = window.scrollY
-        el.style.transform = `translateY(${y * 0.22}px)`
-        el.style.opacity = String(Math.max(0, 1 - y / 700))
+        el.style.transform = `translateY(${y * 0.16}px)`
+        el.style.opacity = String(Math.max(0, 1 - y / 720))
       })
     }
     update()
@@ -85,37 +82,35 @@ export default function Hero({ content, loaded }: HeroProps) {
   const { hero, stats } = content
 
   return (
-    <section id="home" ref={heroRef} className="relative flex min-h-screen items-center overflow-hidden pb-24 pt-36">
+    <section id="home" ref={heroRef} className="relative flex min-h-screen items-center overflow-hidden pb-24 pt-32">
       <div ref={canvasWrapRef} className="absolute inset-0 z-0">
         <HeroScene />
       </div>
-      <div className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(ellipse_at_center,transparent_0%,rgba(6,8,12,0.5)_68%,#06080c_100%)]" />
-      <div className="glow-orb -left-40 -top-40 h-[38rem] w-[38rem] bg-accent/10" />
-      <div className="glow-orb -bottom-52 -right-32 h-[42rem] w-[42rem] bg-accent-2/10" />
+      <div className="pointer-events-none absolute inset-0 z-[1] bg-[linear-gradient(to_bottom,rgba(22,19,14,0.82)_0%,rgba(22,19,14,0.45)_38%,rgba(22,19,14,0.35)_68%,#16130e_100%)]" />
 
-      <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-20 px-6 lg:grid-cols-12">
+      <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-16 px-6 lg:grid-cols-12 lg:gap-12">
         {/* Copy */}
         <div className="lg:col-span-7">
-          <div className="hero-fade inline-flex items-center gap-2.5 rounded-full border border-accent/25 bg-accent/10 px-4 py-2 text-xs font-medium text-accent">
+          <div className="hero-fade inline-flex items-center gap-2.5 border border-line px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.28em] text-muted">
             <span className="h-1.5 w-1.5 rounded-full bg-accent animate-pulse-dot" />
             {hero.availability}
           </div>
 
-          <h1 className="mt-7 font-display text-[clamp(3.2rem,9vw,6.8rem)] font-bold leading-[0.95] tracking-tight text-cream">
-            <span className="block overflow-hidden pb-1">
+          <h1 className="serif-display mt-7 text-[clamp(3.4rem,8.6vw,6.6rem)] font-semibold leading-[0.96] text-cream">
+            <span className="block overflow-hidden pb-2">
               <span className="hero-word block">Hamza</span>
             </span>
-            <span className="block overflow-hidden pb-2">
+            <span className="block overflow-hidden pb-3">
               <span className="hero-word block">
-                Bin Zia<span className="text-accent">.</span>
+                Bin Zia<span className="italic text-accent">.</span>
               </span>
             </span>
           </h1>
 
-          <div className="hero-fade mt-5 flex h-9 items-center gap-3 font-display text-xl text-muted sm:text-2xl">
-            <span className="text-accent">/</span>
-            <span className="inline-block min-w-[19ch] text-cream">{role}</span>
-            <span className="animate-blink text-accent">_</span>
+          <div className="hero-fade mt-6 flex h-10 items-center gap-3 border-l border-line pl-5">
+            <span className="font-display text-2xl italic text-accent">/</span>
+            <span className="inline-block min-w-[19ch] font-display text-xl text-cream sm:text-2xl">{role}</span>
+            <span className="animate-blink font-display text-xl text-accent">_</span>
           </div>
 
           <p className="hero-fade mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">{hero.tagline}</p>
@@ -129,23 +124,18 @@ export default function Hero({ content, loaded }: HeroProps) {
               Get in Touch
               <ArrowUpRight className="h-4 w-4" />
             </button>
-            <a
-              href="/Hamza-Bin-Zia-CV.pdf"
-              download
-              className="nav-link inline-flex items-center gap-2 text-sm"
-              data-cursor="CV"
-            >
+            <a href="/Hamza-Bin-Zia-CV.pdf" download className="nav-link inline-flex items-center gap-2 text-sm">
               Download CV
             </a>
           </div>
 
-          <div className="hero-fade mt-14 grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-4">
+          <div className="hero-fade mt-14 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-line pt-8 sm:grid-cols-4">
             {stats.map((stat) => (
               <div key={stat.label} className="flex flex-col gap-1.5">
-                <span className="font-display text-3xl font-semibold text-cream sm:text-4xl">
+                <span className="serif-display text-3xl font-semibold text-cream sm:text-4xl">
                   <Counter value={stat.value} />
                 </span>
-                <span className="text-xs leading-snug text-muted">{stat.label}</span>
+                <span className="text-[11px] leading-snug tracking-wide text-muted">{stat.label}</span>
               </div>
             ))}
           </div>
@@ -153,53 +143,48 @@ export default function Hero({ content, loaded }: HeroProps) {
 
         {/* Profile card */}
         <div className="lg:col-span-5">
-          <div className="hero-photo relative mx-auto w-full max-w-[21rem]">
-            <div className="absolute -inset-7 rounded-[2.6rem] border border-dashed border-white/15 animate-rotate-slow" />
-            <div className="absolute -inset-2 rounded-[2.2rem] bg-accent/10 blur-2xl" />
-
-            <TiltCard max={8} scale={1.015}>
-              <div className="glass relative overflow-hidden rounded-[2rem] p-3 shadow-[0_40px_90px_-30px_rgba(0,0,0,0.9)]">
-                <div className="relative overflow-hidden rounded-[1.6rem]">
-                  <img
-                    src="/profile.jpg"
-                    alt="Portrait of Hamza Bin Zia"
-                    className="aspect-[3/4] w-full object-cover"
-                    loading="eager"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-transparent to-transparent" />
-                  <div className="absolute inset-x-4 bottom-4">
-                    <p className="font-display text-xl font-semibold text-cream">{hero.name}</p>
-                    <p className="mt-0.5 text-[10px] uppercase tracking-[0.28em] text-accent">
-                      Admin &amp; Operations
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-center justify-between px-3 py-3.5">
-                  <span className="flex items-center gap-1.5 text-xs text-muted">
-                    <MapPin className="h-3.5 w-3.5 text-accent" />
-                    Rawalpindi, PK
-                  </span>
-                  <span className="flex items-center gap-1.5 text-xs text-accent">
-                    <span className="h-1.5 w-1.5 rounded-full bg-accent animate-pulse-dot" />
-                    Open to work
-                  </span>
+          <div className="hero-photo relative mx-auto w-full max-w-[20rem]">
+            <div className="surface relative overflow-hidden p-3">
+              <div className="relative overflow-hidden">
+                <img
+                  src="/profile.jpg"
+                  alt="Portrait of Hamza Bin Zia"
+                  className="aspect-[3/4] w-full object-cover"
+                  loading="eager"
+                />
+                <div className="absolute inset-x-0 bottom-0 h-24 bg-[linear-gradient(to_top,rgba(22,19,14,0.82),transparent)]" />
+                <div className="absolute inset-x-4 bottom-4">
+                  <p className="serif-display text-xl font-semibold text-cream">{hero.name}</p>
+                  <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.26em] text-accent">
+                    Admin &amp; Operations
+                  </p>
                 </div>
               </div>
-            </TiltCard>
-
-            <div className="hero-fade absolute -left-10 top-10 hidden animate-float items-center gap-2 rounded-2xl border border-white/10 bg-ink-2/80 px-4 py-3 backdrop-blur-md sm:flex">
-              <Zap className="h-4 w-4 text-accent" />
-              <div className="leading-tight">
-                <p className="font-display text-sm font-semibold">35 WPM</p>
-                <p className="text-[10px] text-muted">English typing</p>
+              <div className="flex items-center justify-between border-t border-line px-3 py-3.5 text-xs text-muted">
+                <span className="flex items-center gap-1.5">
+                  <MapPin className="h-3.5 w-3.5 text-accent" />
+                  Rawalpindi, PK
+                </span>
+                <span className="flex items-center gap-1.5 text-accent">
+                  <span className="h-1.5 w-1.5 rounded-full bg-accent animate-pulse-dot" />
+                  Open to work
+                </span>
               </div>
             </div>
 
-            <div className="hero-fade absolute -bottom-6 -right-6 hidden animate-float-slow items-center gap-2 rounded-2xl border border-white/10 bg-ink-2/80 px-4 py-3 backdrop-blur-md sm:flex">
+            <div className="hero-fade absolute -left-6 top-10 hidden animate-float items-center gap-2.5 border border-line bg-ink-2/90 px-4 py-3 sm:flex">
+              <Zap className="h-4 w-4 text-accent" />
+              <div className="leading-tight">
+                <p className="serif-display text-base font-semibold">35 WPM</p>
+                <p className="text-[10px] uppercase tracking-[0.2em] text-muted">English typing</p>
+              </div>
+            </div>
+
+            <div className="hero-fade absolute -bottom-6 -right-6 hidden animate-float-slow items-center gap-2.5 border border-line bg-ink-2/90 px-4 py-3 sm:flex">
               <Clock className="h-4 w-4 text-accent-2" />
               <div className="leading-tight">
-                <p className="font-display text-sm font-semibold">3+ Years</p>
-                <p className="text-[10px] text-muted">Professional experience</p>
+                <p className="serif-display text-base font-semibold">3+ Years</p>
+                <p className="text-[10px] uppercase tracking-[0.2em] text-muted">Experience</p>
               </div>
             </div>
           </div>
@@ -207,9 +192,9 @@ export default function Hero({ content, loaded }: HeroProps) {
       </div>
 
       <div className="hero-fade absolute bottom-7 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-2 text-muted">
-        <span className="text-[10px] uppercase tracking-[0.32em]">Scroll to explore</span>
-        <span className="flex h-9 w-5 items-start justify-center rounded-full border border-white/20 p-1.5">
-          <span className="h-1.5 w-1 animate-float rounded-full bg-accent" style={{ animationDuration: '1.4s' }} />
+        <span className="text-[10px] uppercase tracking-[0.32em]">Scroll</span>
+        <span className="flex h-9 w-px flex-col items-center overflow-hidden bg-line">
+          <span className="h-2 w-px animate-float bg-accent" style={{ animationDuration: '1.6s' }} />
         </span>
       </div>
     </section>

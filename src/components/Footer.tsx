@@ -15,17 +15,17 @@ export default function Footer({ content }: { content: PortfolioContent }) {
   const { hero } = content
 
   return (
-    <footer className="relative overflow-hidden border-t border-white/[0.07] pt-20">
+    <footer className="relative border-t border-line pt-20">
       <div className="mx-auto max-w-7xl px-6">
         <div className="flex flex-col gap-12 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="eyebrow">Ready when you are</p>
-            <h2 className="mt-5 font-display text-4xl font-semibold leading-[1.05] tracking-tight text-cream sm:text-5xl">
+            <h2 className="serif-display mt-6 max-w-xl text-4xl font-semibold leading-[1.05] text-cream sm:text-5xl">
               Let&apos;s build a
               <br />
-              well-run office<span className="text-accent">.</span>
+              well-run office<span className="italic text-accent">.</span>
             </h2>
-            <button className="btn-primary mt-9" onClick={() => scrollToTarget('#contact')} data-cursor="Go">
+            <button className="btn-primary mt-9" onClick={() => scrollToTarget('#contact')}>
               Start a conversation
             </button>
           </div>
@@ -39,7 +39,7 @@ export default function Footer({ content }: { content: PortfolioContent }) {
               ))}
             </nav>
             <div className="flex flex-wrap gap-3">
-              <a href={`mailto:${hero.email}`} className="btn-ghost !px-5 !py-2.5" data-cursor="Mail">
+              <a href={`mailto:${hero.email}`} className="btn-ghost !px-5 !py-2.5">
                 <Mail className="h-4 w-4" />
                 Email
               </a>
@@ -48,7 +48,6 @@ export default function Footer({ content }: { content: PortfolioContent }) {
                 target="_blank"
                 rel="noreferrer"
                 className="btn-ghost !px-5 !py-2.5"
-                data-cursor="Chat"
               >
                 <MessageCircle className="h-4 w-4" />
                 WhatsApp
@@ -57,7 +56,7 @@ export default function Footer({ content }: { content: PortfolioContent }) {
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col gap-4 border-t border-white/[0.07] py-8 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-16 flex flex-col gap-4 border-t border-line py-8 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 Hamza Bin Zia · Rawalpindi, Pakistan</p>
           <p className="flex items-center gap-2">
             <Database className="h-3.5 w-3.5 text-accent" />
@@ -73,12 +72,6 @@ export default function Footer({ content }: { content: PortfolioContent }) {
             Back to top
           </button>
         </div>
-      </div>
-
-      <div className="pointer-events-none select-none overflow-hidden" aria-hidden="true">
-        <p className="text-outline whitespace-nowrap text-center font-display text-[17vw] font-bold leading-[0.78] opacity-[0.07]">
-          HAMZA BIN ZIA
-        </p>
       </div>
     </footer>
   )

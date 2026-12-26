@@ -10,19 +10,21 @@ professional.
 | ---------- | ------------------------------------------------------------- |
 | Framework  | Vite + React 19 + TypeScript                                  |
 | Styling    | Tailwind CSS v4 (CSS-first config)                            |
-| 3D         | Three.js — point-cloud globe, noise blob, orbit rings, particles |
+| 3D         | Three.js — slow brass point-cloud globe, soft crystal blob, quiet particles |
 | Animation  | GSAP + ScrollTrigger, Lenis smooth scroll                     |
+| Typography | Fraunces (serif display) + Inter (body)                       |
 | Backend    | Supabase (Postgres + RLS + publishable key)                   |
 | Hosting    | Vercel                                                        |
 
 ## Features
 
-- **3D hero scene** — interactive point-cloud globe, displaced crystal blob, neon orbit
-  rings, drifting particles, pointer parallax and scroll fade. Respects
-  `prefers-reduced-motion` and pauses when off-screen.
-- **Motion design** — preloader curtain, custom cursor with contextual labels, magnetic
-  3D tilt cards, scroll-triggered reveals, typewriter role rotator, animated counters,
-  skill bars, typing-speed ring, marquee, grain overlay, scroll progress bar.
+- **3D hero scene** — quiet interactive point-cloud globe (muted brass + ivory), soft
+  displaced crystal blob, sparse drifting particles, pointer parallax and scroll fade.
+  Respects `prefers-reduced-motion` and pauses when off-screen.
+- **Editorial design** — warm charcoal + cream + muted brass, Fraunces serif display with
+  italic accents, hairline rules, numbered sections, flat surfaces and asymmetric grids.
+- **Motion** — GSAP word-mask reveals, staggered fades, scroll-triggered skill bars,
+  typing-speed ring, animated counters and a quiet typewriter role rotator.
 - **Live content from Supabase** — hero settings, stats, education, courses, services,
   experiences and skills are stored in Postgres and fetched at runtime. If Supabase is
   unreachable the site falls back to a bundled copy of the CV content.

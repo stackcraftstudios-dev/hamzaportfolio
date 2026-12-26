@@ -134,8 +134,7 @@ export default function Contact({ content }: { content: PortfolioContent }) {
   ]
 
   return (
-    <section id="contact" className="relative py-28 sm:py-36">
-      <div className="glow-orb bottom-[-10%] left-1/2 h-[30rem] w-[40rem] -translate-x-1/2 bg-accent/10" />
+    <section id="contact" className="relative border-t border-line py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-6">
         <SectionHeading
           index="06"
@@ -144,40 +143,42 @@ export default function Contact({ content }: { content: PortfolioContent }) {
           description="Whether you need an administrator, front-desk cover or reliable dispatch and records support — my inbox is open."
         />
 
-        <div className="mt-16 grid grid-cols-1 gap-10 lg:grid-cols-12">
+        <div className="mt-16 grid grid-cols-1 gap-12 lg:grid-cols-12">
           {/* Channels */}
-          <div className="flex flex-col gap-4 lg:col-span-5">
-            {channels.map((channel, index) => (
-              <Reveal key={channel.key} delay={index * 0.08}>
-                <div className="glass card-shine group flex items-center gap-5 rounded-2xl p-5 transition-all duration-500 hover:border-accent/35">
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110">
-                    <channel.icon className="h-5 w-5" />
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <p className="text-[10px] uppercase tracking-[0.26em] text-muted">{channel.label}</p>
-                    <a
-                      href={channel.href}
-                      target={channel.href.startsWith('http') ? '_blank' : undefined}
-                      rel="noreferrer"
-                      className="mt-1 block truncate font-display text-base font-semibold text-cream transition-colors duration-300 hover:text-accent"
+          <div className="flex flex-col lg:col-span-5">
+            <div className="flex flex-col">
+              {channels.map((channel, index) => (
+                <Reveal key={channel.key} delay={index * 0.08}>
+                  <div className="group flex items-center gap-4 border-t border-line py-4 transition-colors duration-300 hover:border-accent/50">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center border border-line text-accent">
+                      <channel.icon className="h-5 w-5" />
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-muted">{channel.label}</p>
+                      <a
+                        href={channel.href}
+                        target={channel.href.startsWith('http') ? '_blank' : undefined}
+                        rel="noreferrer"
+                        className="mt-1 block truncate font-medium text-cream transition-colors duration-300 hover:text-accent"
+                      >
+                        {channel.value}
+                      </a>
+                    </div>
+                    <button
+                      onClick={() => copyValue(channel.key, channel.copyValue)}
+                      className="flex h-9 w-9 shrink-0 items-center justify-center border border-line text-muted transition-all duration-300 hover:border-accent/50 hover:text-accent"
+                      aria-label={`Copy ${channel.label}`}
                     >
-                      {channel.value}
-                    </a>
+                      {copied === channel.key ? <Check className="h-4 w-4 text-accent" /> : <Copy className="h-4 w-4" />}
+                    </button>
                   </div>
-                  <button
-                    onClick={() => copyValue(channel.key, channel.copyValue)}
-                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-muted transition-all duration-300 hover:border-accent/50 hover:text-accent"
-                    aria-label={`Copy ${channel.label}`}
-                    data-cursor="Copy"
-                  >
-                    {copied === channel.key ? <Check className="h-4 w-4 text-accent" /> : <Copy className="h-4 w-4" />}
-                  </button>
-                </div>
-              </Reveal>
-            ))}
+                </Reveal>
+              ))}
+              <div className="hairline" />
+            </div>
 
             <Reveal delay={0.35}>
-              <div className="mt-2 flex items-start gap-3 rounded-2xl border border-white/[0.07] bg-white/[0.02] p-5 text-xs leading-relaxed text-muted">
+              <div className="mt-6 flex items-start gap-3 border border-line bg-ink-2 p-5 text-xs leading-relaxed text-muted">
                 <Database className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
                 <p>
                   This form writes directly to a Supabase database. Messages are stored securely and reviewed
@@ -190,32 +191,27 @@ export default function Contact({ content }: { content: PortfolioContent }) {
           {/* Form */}
           <div className="lg:col-span-7">
             <Reveal delay={0.1}>
-              <div className="glass relative overflow-hidden rounded-3xl p-7 sm:p-10">
-                <div className="absolute -right-20 -top-20 h-56 w-56 rounded-full bg-accent/10 blur-3xl" />
-
+              <div className="surface p-6 sm:p-9">
                 {status === 'success' ? (
-                  <div className="relative flex min-h-[26rem] flex-col items-center justify-center gap-6 text-center">
-                    <span className="flex h-20 w-20 items-center justify-center rounded-full border border-accent/40 bg-accent/10 text-accent">
+                  <div className="flex min-h-[26rem] flex-col items-center justify-center gap-6 text-center">
+                    <span className="flex h-20 w-20 items-center justify-center border border-accent/40 bg-accent/10 text-accent">
                       <CircleCheck className="h-9 w-9" />
                     </span>
                     <div>
-                      <h3 className="font-display text-3xl font-semibold text-cream">Message sent</h3>
+                      <h3 className="serif-display text-3xl font-semibold text-cream">Message sent</h3>
                       <p className="mt-3 max-w-md text-sm leading-relaxed text-muted">
                         Thank you — your message has been recorded. Hamza will get back to you as soon as possible.
                       </p>
                     </div>
-                    <button
-                      onClick={() => setStatus('idle')}
-                      className="btn-ghost"
-                    >
+                    <button onClick={() => setStatus('idle')} className="btn-ghost">
                       Send another message
                     </button>
                   </div>
                 ) : (
-                  <form onSubmit={handleSubmit} className="relative flex flex-col gap-5" noValidate>
-                    <div className="flex items-center justify-between">
-                      <h3 className="font-display text-2xl font-semibold text-cream">Send a message</h3>
-                      <span className="hidden font-mono text-xs text-muted sm:block">* required</span>
+                  <form onSubmit={handleSubmit} className="flex flex-col gap-5" noValidate>
+                    <div className="flex items-baseline justify-between border-b border-line pb-5">
+                      <h3 className="serif-display text-2xl font-semibold text-cream">Send a message</h3>
+                      <span className="hidden text-[10px] uppercase tracking-[0.24em] text-muted sm:block">* required</span>
                     </div>
 
                     {/* Honeypot */}
@@ -283,21 +279,20 @@ export default function Contact({ content }: { content: PortfolioContent }) {
                     </label>
 
                     {status === 'error' && (
-                      <p className="flex items-start gap-2.5 rounded-xl border border-red-400/30 bg-red-400/10 px-4 py-3 text-sm text-red-200">
+                      <p className="flex items-start gap-2.5 border border-red-400/30 bg-red-400/10 px-4 py-3 text-sm text-red-200">
                         <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
                         {error}
                       </p>
                     )}
 
                     <div className="mt-1 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
-                      <p className="text-[11px] leading-relaxed text-muted">
+                      <p className="text-[11px] uppercase tracking-[0.18em] text-muted">
                         Stored in Supabase · reviewed personally
                       </p>
                       <button
                         type="submit"
                         disabled={status === 'sending'}
                         className="btn-primary disabled:cursor-not-allowed disabled:opacity-60"
-                        data-cursor="Send"
                       >
                         {status === 'sending' ? (
                           <>
