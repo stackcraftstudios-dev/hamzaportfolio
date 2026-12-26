@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Menu, X, ArrowUpRight } from 'lucide-react'
-import { scrollToTarget } from '../lib/scroll'
+import { getLenis, scrollToTarget } from '../lib/scroll'
 
 const LINKS = [
   { label: 'About', target: '#about' },
@@ -23,7 +23,14 @@ export default function Navbar({ availability }: { availability: string }) {
   }, [])
 
   useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : ''
+    const lenis = getLenis()
+    if (open) {
+      lenis?.stop()
+      document.body.style.overflow = 'hidden'
+    } else {
+      lenis?.start()
+      document.body.style.overflow = ''
+    }
     return () => {
       document.body.style.overflow = ''
     }
