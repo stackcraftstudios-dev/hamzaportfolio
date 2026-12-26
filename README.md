@@ -21,9 +21,10 @@ professional.
 - **3D hero scene** — quiet interactive point-cloud globe (muted brass + ivory), soft
   displaced crystal blob, sparse drifting particles, pointer parallax and scroll fade.
   Respects `prefers-reduced-motion` and pauses when off-screen.
-- **Editorial design** — warm charcoal + cream + muted brass, Fraunces serif display with
-  italic accents, masthead strip, oversized index numerals, hairline rules, flat surfaces,
-  a ledger-style stats strip and asymmetric grids.
+- **Editorial design** — strict black & white (pitch black + crisp white with gray
+  secondary text), Fraunces serif display with italic accents, masthead strip,
+  oversized index numerals, hairline rules, flat surfaces, a ledger-style stats strip
+  and asymmetric grids.
 - **Motion** — GSAP word-mask reveals, staggered fades, scroll-triggered skill bars,
   typing-speed ring, animated counters and a quiet typewriter role rotator.
 - **Live content from Supabase** — hero settings, stats, education, courses, services,

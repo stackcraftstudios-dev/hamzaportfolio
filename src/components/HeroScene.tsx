@@ -27,15 +27,15 @@ export default function HeroScene() {
     mount.appendChild(renderer.domElement)
 
     const scene = new THREE.Scene()
-    scene.fog = new THREE.FogExp2(0x16130e, 0.03)
+    scene.fog = new THREE.FogExp2(0x000000, 0.03)
 
     const camera = new THREE.PerspectiveCamera(42, mount.clientWidth / mount.clientHeight, 0.1, 100)
     camera.position.set(0, 0, 10.5)
 
-    scene.add(new THREE.AmbientLight(0xece4d0, 0.42))
-    const brassLight = new THREE.DirectionalLight(0xc9a25e, 2.1)
+    scene.add(new THREE.AmbientLight(0xffffff, 0.34))
+    const brassLight = new THREE.DirectionalLight(0xffffff, 1.9)
     brassLight.position.set(6, 7, 5)
-    const ivoryLight = new THREE.DirectionalLight(0xece4d0, 1.1)
+    const ivoryLight = new THREE.DirectionalLight(0xc9c9c9, 0.9)
     ivoryLight.position.set(-7, -4, 4)
     scene.add(brassLight, ivoryLight)
 
@@ -61,7 +61,7 @@ export default function HeroScene() {
     const globeGeometry = new THREE.BufferGeometry()
     globeGeometry.setAttribute('position', new THREE.BufferAttribute(globePositions, 3))
     const globeMaterial = new THREE.PointsMaterial({
-      color: 0xc9a25e,
+      color: 0xffffff,
       size: 0.022,
       transparent: true,
       opacity: 0.62,
@@ -73,13 +73,13 @@ export default function HeroScene() {
     // Occluder sphere keeps the far side of the point cloud hidden.
     const occluder = new THREE.Mesh(
       new THREE.SphereGeometry(3.02, 40, 40),
-      new THREE.MeshBasicMaterial({ color: 0x16130e }),
+      new THREE.MeshBasicMaterial({ color: 0x000000 }),
     )
     globe.add(occluder)
 
     const shell = new THREE.Mesh(
       new THREE.SphereGeometry(3.12, 22, 16),
-      new THREE.MeshBasicMaterial({ color: 0xece4d0, wireframe: true, transparent: true, opacity: 0.045 }),
+      new THREE.MeshBasicMaterial({ color: 0xffffff, wireframe: true, transparent: true, opacity: 0.045 }),
     )
     globe.add(shell)
     world.add(globe)
@@ -87,7 +87,7 @@ export default function HeroScene() {
     // Orbiting satellite
     const satellite = new THREE.Mesh(
       new THREE.IcosahedronGeometry(0.3, 1),
-      new THREE.MeshStandardMaterial({ color: 0x2b2519, metalness: 0.65, roughness: 0.35, flatShading: true }),
+      new THREE.MeshStandardMaterial({ color: 0x1c1c1c, metalness: 0.65, roughness: 0.35, flatShading: true }),
     )
     world.add(satellite)
 
@@ -95,11 +95,11 @@ export default function HeroScene() {
     const blobGeometry = new THREE.IcosahedronGeometry(1.05, 12)
     const basePositions = (blobGeometry.attributes.position.array as Float32Array).slice()
     const blobMaterial = new THREE.MeshStandardMaterial({
-      color: 0x241f14,
+      color: 0x1a1a1a,
       metalness: 0.6,
       roughness: 0.32,
       flatShading: true,
-      emissive: 0x0d0b07,
+      emissive: 0x060606,
     })
     const blob = new THREE.Mesh(blobGeometry, blobMaterial)
     blob.position.set(4.4, -1.9, -1.6)
@@ -107,9 +107,9 @@ export default function HeroScene() {
 
     /* ---------- Orbit rings ---------- */
     const ringSpecs = [
-      { radius: 4.0, color: 0xc9a25e, opacity: 0.14, tilt: Math.PI / 2.35, speed: 0.06 },
-      { radius: 4.65, color: 0x8fa07e, opacity: 0.09, tilt: Math.PI / 1.85, speed: -0.045 },
-      { radius: 5.3, color: 0xece4d0, opacity: 0.07, tilt: Math.PI / 2.9, speed: 0.032 },
+      { radius: 4.0, color: 0xffffff, opacity: 0.14, tilt: Math.PI / 2.35, speed: 0.06 },
+      { radius: 4.65, color: 0xb0b0b0, opacity: 0.1, tilt: Math.PI / 1.85, speed: -0.045 },
+      { radius: 5.3, color: 0x808080, opacity: 0.08, tilt: Math.PI / 2.9, speed: 0.032 },
     ]
     const rings: { mesh: THREE.Mesh; speed: number }[] = []
     ringSpecs.forEach((spec) => {
@@ -137,7 +137,7 @@ export default function HeroScene() {
     const particles = new THREE.Points(
       particleGeometry,
       new THREE.PointsMaterial({
-        color: 0xece4d0,
+        color: 0xffffff,
         size: 0.028,
         transparent: true,
         opacity: 0.34,

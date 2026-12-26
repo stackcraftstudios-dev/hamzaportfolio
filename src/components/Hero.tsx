@@ -86,7 +86,7 @@ export default function Hero({ content }: HeroProps) {
       <div ref={canvasWrapRef} className="absolute inset-0 z-0">
         <HeroScene />
       </div>
-      <div className="pointer-events-none absolute inset-0 z-[1] bg-[linear-gradient(to_bottom,rgba(22,19,14,0.78)_0%,rgba(22,19,14,0.42)_40%,rgba(22,19,14,0.32)_66%,#16130e_100%)]" />
+      <div className="pointer-events-none absolute inset-0 z-[1] bg-[linear-gradient(to_bottom,rgba(0,0,0,0.75)_0%,rgba(0,0,0,0.4)_40%,rgba(0,0,0,0.3)_66%,#000000_100%)]" />
 
       {/* Masthead strip */}
       <div className="hero-fade relative z-10 border-b border-line pt-[72px]">
@@ -151,7 +151,7 @@ export default function Hero({ content }: HeroProps) {
                     className="aspect-[3/4] w-full object-cover"
                     loading="eager"
                   />
-                  <div className="absolute inset-x-0 bottom-0 h-24 bg-[linear-gradient(to_top,rgba(22,19,14,0.85),transparent)]" />
+                  <div className="absolute inset-x-0 bottom-0 h-24 bg-[linear-gradient(to_top,rgba(0,0,0,0.85),transparent)]" />
                   <div className="absolute inset-x-4 bottom-4">
                     <p className="serif-display text-xl font-semibold text-cream">{hero.name}</p>
                     <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.26em] text-accent">

@@ -85,14 +85,14 @@ function SpeedRing({ level, value, sub }: { level: number; value: string; sub: s
   return (
     <div className="relative h-36 w-36">
       <svg viewBox="0 0 120 120" className="h-full w-full -rotate-90">
-        <circle cx="60" cy="60" r="54" fill="none" stroke="rgba(236,228,208,0.1)" strokeWidth="5" />
+        <circle cx="60" cy="60" r="54" fill="none" stroke="rgba(255,255,255,0.1)" strokeWidth="5" />
         <circle
           ref={circleRef}
           cx="60"
           cy="60"
           r="54"
           fill="none"
-          stroke="#c9a25e"
+          stroke="#ffffff"
           strokeWidth="5"
           strokeLinecap="round"
           strokeDasharray={length}
