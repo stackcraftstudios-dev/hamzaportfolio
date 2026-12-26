@@ -114,7 +114,7 @@ export default function Hero({ content, loaded }: HeroProps) {
 
           <div className="hero-fade mt-5 flex h-9 items-center gap-3 font-display text-xl text-muted sm:text-2xl">
             <span className="text-accent">/</span>
-            <span className="inline-block min-w-[16ch] text-cream">{role}</span>
+            <span className="inline-block min-w-[19ch] text-cream">{role}</span>
             <span className="animate-blink text-accent">_</span>
           </div>
 
