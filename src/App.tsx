@@ -16,6 +16,7 @@ import Contact from './components/Contact'
 import Footer from './components/Footer'
 
 import { setLenis } from './lib/scroll'
+import { ScrollTrigger } from './lib/gsap'
 import { fetchPortfolioContent, FALLBACK, type PortfolioContent } from './lib/portfolio'
 
 export default function App() {
@@ -33,7 +34,9 @@ export default function App() {
   }, [])
 
   useEffect(() => {
-    const lenis = new Lenis({ duration: 1.15, smoothWheel: true })
+    // autoRaf lets Lenis drive its own loop; ScrollTrigger stays in sync with it.
+    const lenis = new Lenis({ duration: 1.15, smoothWheel: true, autoRaf: true })
+    lenis.on('scroll', ScrollTrigger.update)
     setLenis(lenis)
     return () => {
       setLenis(null)

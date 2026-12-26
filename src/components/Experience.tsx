@@ -64,12 +64,7 @@ export default function Experience({ content }: { content: PortfolioContent }) {
             const isCurrent = item.period.toLowerCase().includes('present')
             const leftSide = index % 2 === 0
             return (
-              <div
-                key={item.id}
-                className={`exp-item relative mb-12 last:mb-0 lg:grid lg:grid-cols-2 lg:gap-0 ${
-                  leftSide ? '' : ''
-                }`}
-              >
+              <div key={item.id} className="exp-item relative mb-12 last:mb-0 lg:grid lg:grid-cols-2 lg:gap-0">
                 <span className="absolute left-[21px] top-7 flex h-3.5 w-3.5 -translate-x-1/2 items-center justify-center lg:left-1/2">
                   <span
                     className={`h-3.5 w-3.5 rounded-full border-2 border-accent bg-ink ${
