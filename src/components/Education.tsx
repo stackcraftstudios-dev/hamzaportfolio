@@ -14,11 +14,11 @@ export default function Education({ content }: { content: PortfolioContent }) {
           description="Formal education through FBISE, an ongoing degree in English literature, and practical certifications that keep the skill set current."
         />
 
-        <div className="mt-16 grid grid-cols-1 gap-12 lg:grid-cols-2">
+        <div className="mt-12 grid grid-cols-1 gap-14 lg:grid-cols-2 lg:gap-16">
           <Reveal>
             <div>
               <div className="flex items-center gap-3 border-b border-line pb-6">
-                <span className="flex h-10 w-10 items-center justify-center border border-line text-accent">
+                <span className="flex h-11 w-11 items-center justify-center border border-line text-accent">
                   <GraduationCap className="h-5 w-5" />
                 </span>
                 <h3 className="serif-display text-lg font-semibold text-cream">Education</h3>
@@ -41,7 +41,7 @@ export default function Education({ content }: { content: PortfolioContent }) {
             <Reveal delay={0.12}>
               <div>
                 <div className="flex items-center gap-3 border-b border-line pb-6">
-                  <span className="flex h-10 w-10 items-center justify-center border border-line text-accent-2">
+                  <span className="flex h-11 w-11 items-center justify-center border border-line text-accent-2">
                     <Award className="h-5 w-5" />
                   </span>
                   <h3 className="serif-display text-lg font-semibold text-cream">Courses &amp; Training</h3>

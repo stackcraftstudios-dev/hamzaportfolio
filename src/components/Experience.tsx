@@ -42,12 +42,14 @@ export default function Experience({ content }: { content: PortfolioContent }) {
     <section id="experience" className="relative border-t border-line py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-6">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-          <SectionHeading
-            index="02"
-            eyebrow="Career Journey"
-            title="Experience that delivers"
-            description="From sales floors to front desks and central registries — a track record of responsibility, consistency and public dealing."
-          />
+          <div className="flex-1">
+            <SectionHeading
+              index="02"
+              eyebrow="Career Journey"
+              title="Experience that delivers"
+              description="From sales floors to front desks and central registries — a track record of responsibility, consistency and public dealing."
+            />
+          </div>
           <Reveal delay={0.2} className="shrink-0">
             <a href="/Hamza-Bin-Zia-CV.pdf" download className="btn-ghost">
               Download CV
@@ -55,17 +57,17 @@ export default function Experience({ content }: { content: PortfolioContent }) {
           </Reveal>
         </div>
 
-        <div ref={listRef} className="relative mt-20">
-          <div className="timeline-line absolute left-[5px] top-0 h-full w-px lg:left-[27px]" />
-          <div className="timeline-progress absolute left-[5px] top-0 h-full w-px scale-y-0 lg:left-[27px]" />
+        <div ref={listRef} className="relative mt-16">
+          <div className="timeline-line absolute bottom-0 left-[5px] top-0 w-px lg:left-[27px]" />
+          <div className="timeline-progress absolute bottom-0 left-[5px] top-0 w-px lg:left-[27px]" />
 
           <div className="flex flex-col">
             {items.map((item, index) => {
               const isCurrent = item.period.toLowerCase().includes('present')
               const number = String(index + 1).padStart(2, '0')
               return (
-                <div key={item.id} className="exp-item relative mb-12 last:mb-0 pl-14 lg:pl-20">
-                  <span className="absolute left-[5px] top-2 flex h-3 w-3 -translate-x-1/2 items-center justify-center lg:left-[27px]">
+                <div key={item.id} className="exp-item relative mb-4 pl-14 last:mb-0 lg:pl-20">
+                  <span className="absolute left-[5px] top-7 flex h-3 w-3 -translate-x-1/2 items-center justify-center lg:left-[27px]">
                     <span
                       className={`h-3 w-3 rounded-full border ${
                         isCurrent ? 'border-accent bg-accent' : 'border-accent/50 bg-ink'
@@ -73,10 +75,10 @@ export default function Experience({ content }: { content: PortfolioContent }) {
                     />
                   </span>
 
-                  <div className="grid grid-cols-1 gap-4 border-t border-line pt-6 lg:grid-cols-12">
+                  <article className="group grid grid-cols-1 gap-4 border-t border-line py-8 transition-colors duration-300 hover:bg-ink-2/40 lg:grid-cols-12">
                     <div className="lg:col-span-3">
-                      <span className="serif-display text-3xl italic text-accent">{number}</span>
-                      <p className="mt-2 text-[10px] font-semibold uppercase tracking-[0.24em] text-muted">
+                      <span className="serif-display text-4xl italic text-accent">{number}</span>
+                      <p className="mt-3 text-[10px] font-semibold uppercase tracking-[0.24em] text-muted">
                         {item.duration ?? item.period}
                       </p>
                       {isCurrent && (
@@ -87,11 +89,12 @@ export default function Experience({ content }: { content: PortfolioContent }) {
                       )}
                     </div>
 
-                    <div className="lg:col-span-9">
-                      <div className="flex flex-wrap items-center gap-3">
-                        <h3 className="serif-display text-2xl font-semibold leading-tight text-cream sm:text-[1.7rem]">
+                    <div className="lg:col-span-9 lg:pl-8">
+                      <div className="flex flex-wrap items-baseline gap-x-4 gap-y-2">
+                        <h3 className="serif-display text-2xl font-semibold leading-tight text-cream transition-colors duration-300 group-hover:text-accent sm:text-[1.75rem]">
                           {item.role}
                         </h3>
+                        <span className="text-xs font-semibold uppercase tracking-[0.2em] text-muted">{item.period}</span>
                       </div>
 
                       <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted">
@@ -105,7 +108,6 @@ export default function Experience({ content }: { content: PortfolioContent }) {
                             {item.location}
                           </span>
                         )}
-                        <span className="text-xs uppercase tracking-[0.18em] text-muted">{item.period}</span>
                       </div>
 
                       {item.summary && (
@@ -121,7 +123,7 @@ export default function Experience({ content }: { content: PortfolioContent }) {
                         ))}
                       </ul>
                     </div>
-                  </div>
+                  </article>
                 </div>
               )
             })}

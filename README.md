@@ -22,7 +22,8 @@ professional.
   displaced crystal blob, sparse drifting particles, pointer parallax and scroll fade.
   Respects `prefers-reduced-motion` and pauses when off-screen.
 - **Editorial design** — warm charcoal + cream + muted brass, Fraunces serif display with
-  italic accents, hairline rules, numbered sections, flat surfaces and asymmetric grids.
+  italic accents, masthead strip, oversized index numerals, hairline rules, flat surfaces,
+  a ledger-style stats strip and asymmetric grids.
 - **Motion** — GSAP word-mask reveals, staggered fades, scroll-triggered skill bars,
   typing-speed ring, animated counters and a quiet typewriter role rotator.
 - **Live content from Supabase** — hero settings, stats, education, courses, services,

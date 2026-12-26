@@ -143,13 +143,13 @@ export default function Contact({ content }: { content: PortfolioContent }) {
           description="Whether you need an administrator, front-desk cover or reliable dispatch and records support — my inbox is open."
         />
 
-        <div className="mt-16 grid grid-cols-1 gap-12 lg:grid-cols-12">
+        <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
           {/* Channels */}
-          <div className="flex flex-col lg:col-span-5">
+          <div className="lg:col-span-5">
             <div className="flex flex-col">
               {channels.map((channel, index) => (
-                <Reveal key={channel.key} delay={index * 0.08}>
-                  <div className="group flex items-center gap-4 border-t border-line py-4 transition-colors duration-300 hover:border-accent/50">
+                <Reveal key={channel.key} delay={index * 0.07}>
+                  <div className="group flex items-center gap-4 border-t border-line py-4 transition-colors duration-300 hover:bg-ink-2/40">
                     <span className="flex h-11 w-11 shrink-0 items-center justify-center border border-line text-accent">
                       <channel.icon className="h-5 w-5" />
                     </span>
@@ -177,7 +177,7 @@ export default function Contact({ content }: { content: PortfolioContent }) {
               <div className="hairline" />
             </div>
 
-            <Reveal delay={0.35}>
+            <Reveal delay={0.3}>
               <div className="mt-6 flex items-start gap-3 border border-line bg-ink-2 p-5 text-xs leading-relaxed text-muted">
                 <Database className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
                 <p>
@@ -185,6 +185,12 @@ export default function Contact({ content }: { content: PortfolioContent }) {
                   personally — no mailing list, no spam.
                 </p>
               </div>
+            </Reveal>
+
+            <Reveal delay={0.36}>
+              <p className="serif-display mt-8 text-lg italic leading-relaxed text-muted">
+                “Discipline, punctuality and pride in work.”
+              </p>
             </Reveal>
           </div>
 

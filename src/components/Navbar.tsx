@@ -43,6 +43,7 @@ export default function Navbar({ availability }: { availability: string }) {
 
   return (
     <>
+      <div className="fixed inset-x-0 top-0 z-[101] h-[3px] bg-accent" aria-hidden="true" />
       <header
         className={`fixed inset-x-0 top-0 z-[100] transition-all duration-500 ${
           scrolled ? 'border-b border-line bg-ink/95 py-3' : 'border-b border-transparent py-5'

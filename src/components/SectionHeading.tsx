@@ -9,8 +9,8 @@ interface SectionHeadingProps {
   align?: 'left' | 'center'
 }
 
-/** Section heading with a staggered word-mask reveal. */
-export default function SectionHeading({ index, eyebrow, title, description, align = 'left' }: SectionHeadingProps) {
+/** Editorial section heading: large italic index numeral + serif title on a hairline rule. */
+export default function SectionHeading({ index, eyebrow, title, description }: SectionHeadingProps) {
   const ref = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -44,29 +44,34 @@ export default function SectionHeading({ index, eyebrow, title, description, ali
     return () => ctx.revert()
   }, [])
 
-  const alignClass = align === 'center' ? 'items-center text-center' : 'items-start text-left'
-
   return (
-    <div ref={ref} className={`flex flex-col gap-6 ${alignClass}`}>
-      <div className="sh-fade flex w-full items-center gap-4">
-        <span className="serif-display text-xl italic text-accent">{index}</span>
-        <span className="hairline flex-1" />
-        <span className="eyebrow">{eyebrow}</span>
+    <div ref={ref}>
+      <div className="flex items-baseline gap-5 sm:gap-8">
+        <span className="sh-fade serif-display text-4xl font-medium italic leading-none text-accent sm:text-6xl">
+          {index}
+        </span>
+        <div className="min-w-0 flex-1">
+          <div className="sh-fade flex items-center gap-3">
+            <span className="hairline w-10 shrink-0" />
+            <span className="eyebrow truncate">{eyebrow}</span>
+          </div>
+          <h2 className="serif-display mt-3 text-3xl font-semibold leading-[1.04] text-cream sm:text-4xl lg:text-[3.25rem]">
+            {typeof title === 'string'
+              ? title.split(' ').map((word, i) => (
+                  <span key={i} className="inline-block overflow-hidden pb-2 align-bottom">
+                    <span className="sh-word inline-block">
+                      {word}
+                      {i < title.split(' ').length - 1 ? ' ' : ''}
+                    </span>
+                  </span>
+                ))
+              : title}
+          </h2>
+        </div>
       </div>
-      <h2 className="serif-display max-w-3xl text-4xl font-semibold leading-[1.02] text-cream sm:text-5xl lg:text-[3.6rem]">
-        {typeof title === 'string'
-          ? title.split(' ').map((word, i) => (
-              <span key={i} className="inline-block overflow-hidden pb-2 align-bottom">
-                <span className="sh-word inline-block">
-                  {word}
-                  {i < title.split(' ').length - 1 ? ' ' : ''}
-                </span>
-              </span>
-            ))
-          : title}
-      </h2>
+      <div className="hairline mt-7" />
       {description && (
-        <div className="sh-fade max-w-2xl text-base leading-relaxed text-muted">{description}</div>
+        <p className="sh-fade mt-6 max-w-2xl text-base leading-relaxed text-muted">{description}</p>
       )}
     </div>
   )

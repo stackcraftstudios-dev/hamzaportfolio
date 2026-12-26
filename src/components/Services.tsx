@@ -16,32 +16,34 @@ export default function Services({ content }: { content: PortfolioContent }) {
           description="Four areas where I take ownership end to end — so records stay clean, visitors stay welcome and nothing falls through the cracks."
         />
 
-        <div className="mt-16 grid grid-cols-1 gap-x-12 lg:grid-cols-2">
+        <div className="mt-12 grid grid-cols-1 gap-x-14 lg:grid-cols-2">
           {content.services.map((service, index) => {
             const Icon = ICONS[index % ICONS.length]
             return (
               <Reveal key={service.title} delay={index * 0.06}>
-                <article className="group flex gap-6 border-t border-line py-7 transition-colors duration-300 hover:border-accent/50">
-                  <div className="flex flex-col items-start">
-                    <span className="serif-display text-3xl italic text-accent transition-transform duration-500 group-hover:translate-x-1.5">
+                <article className="group relative border-t border-line py-8 transition-colors duration-300 hover:bg-ink-2/40">
+                  <div className="flex items-start gap-6">
+                    <span className="serif-display text-4xl font-medium italic leading-none text-accent transition-transform duration-500 group-hover:translate-x-1.5">
                       0{index + 1}
                     </span>
-                    <span className="mt-4 flex h-11 w-11 items-center justify-center border border-line text-muted transition-colors duration-300 group-hover:border-accent/50 group-hover:text-accent">
-                      <Icon className="h-5 w-5" />
-                    </span>
-                  </div>
-                  <div className="flex-1 pt-1">
-                    <h3 className="serif-display text-xl font-semibold text-cream transition-colors duration-300 group-hover:text-accent">
-                      {service.title}
-                    </h3>
-                    <p className="mt-3 text-sm leading-relaxed text-muted">{service.desc}</p>
+                    <div className="flex-1 pt-1">
+                      <div className="flex items-start justify-between gap-4">
+                        <h3 className="serif-display text-xl font-semibold text-cream transition-colors duration-300 group-hover:text-accent">
+                          {service.title}
+                        </h3>
+                        <span className="hidden h-11 w-11 shrink-0 items-center justify-center border border-line text-muted transition-colors duration-300 group-hover:border-accent/50 group-hover:text-accent sm:flex">
+                          <Icon className="h-5 w-5" />
+                        </span>
+                      </div>
+                      <p className="mt-3 text-sm leading-relaxed text-muted">{service.desc}</p>
+                    </div>
                   </div>
                 </article>
               </Reveal>
             )
           })}
-          <div className="hairline lg:col-span-2" />
         </div>
+        <div className="hairline" />
       </div>
     </section>
   )

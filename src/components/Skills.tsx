@@ -53,8 +53,8 @@ function SkillBar({ skill, index }: { skill: Skill; index: number }) {
           0%
         </span>
       </div>
-      <div className="h-px w-full bg-line">
-        <div ref={barRef} className="skill-bar-fill h-px w-0" />
+      <div className="h-[3px] w-full overflow-hidden bg-line">
+        <div ref={barRef} className="skill-bar-fill h-full w-0" />
       </div>
     </div>
   )
